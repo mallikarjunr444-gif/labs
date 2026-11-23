@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ChevronRight, Menu, X } from 'lucide-react';
+import { ArrowUpRight, ChevronRight, Menu, X } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import AuthModal from './AuthModal';
+import { MEDICARE_URL, useMediCareReveal } from '../lib/medicare';
 
 const navItems = [
   { name: 'Analysis', href: '/analysis' },
@@ -27,6 +28,7 @@ const PremiumNavbar: React.FC = () => {
   const [showAuth, setShowAuth] = useState(false);
   const { isAuthenticated, logout } = useAuth();
   const { pathname } = useLocation();
+  const { isRevealed } = useMediCareReveal();
 
   useEffect(() => { setOpen(false); }, [pathname]);
   useEffect(() => {
@@ -57,6 +59,18 @@ const PremiumNavbar: React.FC = () => {
                 {item.name}
               </Link>
             ))}
+            {isRevealed && (
+              <a
+                href={MEDICARE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`group inline-flex items-center gap-1 rounded-full bg-[#0071e3]/10 px-3 py-1 text-[13px] font-medium text-[#0071e3] transition-colors hover:bg-[#0071e3]/15 hover:text-[#0077ed] ${focus}`}
+              >
+                <span>MediCare</span>
+                <span className="rounded bg-[#0071e3] px-1 py-0.2 text-[9px] font-bold text-white uppercase tracking-wider">New</span>
+                <ArrowUpRight size={12} className="opacity-70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+            )}
           </nav>
 
           <div className="flex items-center gap-2">
@@ -102,6 +116,22 @@ const PremiumNavbar: React.FC = () => {
                 </Link>
               </li>
             ))}
+            {isRevealed && (
+              <li className="border-b border-[#d2d2d7]/70">
+                <a
+                  href={MEDICARE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex min-h-[56px] items-center justify-between text-[24px] font-semibold tracking-[-0.02em] text-[#0071e3]"
+                >
+                  <span className="flex items-center gap-2">
+                    MediCare
+                    <span className="rounded-full bg-[#0071e3] px-2 py-0.5 text-[11px] font-medium text-white">New Product</span>
+                  </span>
+                  <ChevronRight size={20} className="text-[#0071e3]" />
+                </a>
+              </li>
+            )}
           </ul>
           <div className="mt-8 flex flex-col gap-3">
             {isAuthenticated ? (

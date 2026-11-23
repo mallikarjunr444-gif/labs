@@ -7,6 +7,7 @@ import { Aurora, CountUp, Marquee, ScrollStory, SpotlightCard } from '../compone
 import AIChatModal from '../components/AIChatModal';
 import SEO from '../components/SEO';
 import { SponsoredLinks } from '../components/AdSpace';
+import MediCareBanner from '../components/MediCareBanner';
 
 const SAMPLE_PROMPTS = [
   'Red, itchy patches on my inner elbows',
@@ -102,8 +103,11 @@ const Home: React.FC = () => {
           </div>
         </div>
 
+        {/* MediCare Coming Soon Announcement */}
+        <MediCareBanner />
+
         {/* Hero */}
-        <section id="overview" className="relative scroll-mt-24 px-5 pb-16 pt-16 text-center sm:pt-24">
+        <section id="overview" className="relative scroll-mt-24 px-5 pb-16 pt-10 text-center sm:pt-16">
           <Aurora />
           <motion.div {...reveal}>
             <Link to="/blog" className={`inline-flex items-center gap-2 rounded-full bg-white/80 px-4 py-1.5 text-[14px] text-[#1d1d1f] shadow-sm ring-1 ring-black/[0.06] backdrop-blur transition-colors hover:bg-white ${FOCUS}`}>New: the skin-health library <span aria-hidden="true" className="text-[#0071e3]">›</span></Link>
