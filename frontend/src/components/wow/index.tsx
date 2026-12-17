@@ -11,28 +11,6 @@ import {
   useTransform,
 } from 'framer-motion';
 
-/* ───────────────────────── ambient background ───────────────────────── */
-
-/** Slow, blurred colour fields behind the hero. Static when motion is reduced. */
-export const Aurora: React.FC<{ dark?: boolean }> = ({ dark }) => {
-  const reduce = useReducedMotion();
-  const blob = (cls: string, x: number[], y: number[], dur: number) => (
-    <motion.div
-      aria-hidden="true"
-      className={`absolute rounded-full blur-[90px] ${cls}`}
-      animate={reduce ? undefined : { x, y, scale: [1, 1.15, 1] }}
-      transition={{ duration: dur, repeat: Infinity, ease: 'easeInOut' }}
-    />
-  );
-  return (
-    <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
-      {blob(`-left-24 top-0 h-[420px] w-[420px] ${dark ? 'bg-[#0071e3]/40' : 'bg-[#0071e3]/25'}`, [0, 60, 0], [0, 40, 0], 14)}
-      {blob(`right-0 top-24 h-[380px] w-[380px] ${dark ? 'bg-[#bf5af2]/30' : 'bg-[#bf5af2]/20'}`, [0, -50, 0], [0, 60, 0], 17)}
-      {blob(`left-1/3 top-[320px] h-[360px] w-[360px] ${dark ? 'bg-[#30d5c8]/25' : 'bg-[#30d5c8]/20'}`, [0, 40, 0], [0, -40, 0], 19)}
-    </div>
-  );
-};
-
 /* ───────────────────────── numbers that count up ───────────────────────── */
 
 export const CountUp: React.FC<{ to: number; decimals?: number; suffix?: string; duration?: number }> = ({ to, decimals = 0, suffix = '', duration = 1.6 }) => {

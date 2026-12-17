@@ -79,7 +79,7 @@ const featureList = [
     title: 'Multi-Format Image Upload',
     desc: 'Supports JPG, PNG, WEBP, and HEIC. Smart pre-processing pipeline normalises lighting, removes artefacts, and prepares images for optimal AI analysis accuracy.',
     tag: 'Upload Engine',
-    color: 'from-teal-50 to-[#eaf2fd]',
+    color: 'from-[#f5f5f7] to-[#f5f5f7]',
     accent: '#0d9488',
   },
   {
@@ -87,7 +87,7 @@ const featureList = [
     title: 'Multi-Condition Cross-Reference',
     desc: 'Unlike single-label classifiers, Medicus AI simultaneously ranks multiple possible conditions with probability scores — giving you the full diagnostic picture, not just one guess.',
     tag: 'Comprehensive',
-    color: 'from-indigo-50 to-[#eaf2fd]',
+    color: 'from-[#f5f5f7] to-[#f5f5f7]',
     accent: '#4f46e5',
   },
   {
