@@ -3,7 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Bot, Lock, Send } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { PremiumFooter } from '../sections';
-import { Aurora, CountUp, Marquee, ScrollStory, SpotlightCard } from '../components/wow';
+import { CountUp, Marquee, ScrollStory, SpotlightCard } from '../components/wow';
 import AIChatModal from '../components/AIChatModal';
 import SEO from '../components/SEO';
 import { SponsoredLinks } from '../components/AdSpace';
@@ -108,7 +108,6 @@ const Home: React.FC = () => {
 
         {/* Hero */}
         <section id="overview" className="relative scroll-mt-24 px-5 pb-16 pt-10 text-center sm:pt-16">
-          <Aurora />
           <motion.div {...reveal}>
             <Link to="/blog" className={`inline-flex items-center gap-2 rounded-full bg-white/80 px-4 py-1.5 text-[14px] text-[#1d1d1f] shadow-sm ring-1 ring-black/[0.06] backdrop-blur transition-colors hover:bg-white ${FOCUS}`}>New: the skin-health library <span aria-hidden="true" className="text-[#0071e3]">›</span></Link>
             <h1 className="mx-auto mt-3 max-w-[900px] text-[48px] font-semibold leading-[1.02] tracking-[-0.04em] sm:text-[80px] lg:text-[104px]">
@@ -119,7 +118,7 @@ const Home: React.FC = () => {
                   <motion.span
                     key={w}
                     aria-hidden="true"
-                    className="absolute inset-x-0 top-0 bg-gradient-to-r from-[#0071e3] via-[#7a5cff] to-[#30b8d5] bg-clip-text pb-[0.1em] text-transparent"
+                    className="absolute inset-x-0 top-0 pb-[0.1em] text-[#0071e3]"
                     initial={false}
                     animate={word === i ? { y: '0%', opacity: 1 } : { y: word > i || (word === 0 && i === ROTATING.length - 1) ? '-110%' : '110%', opacity: 0 }}
                     transition={{ type: 'spring', stiffness: 60, damping: 14 }}
@@ -180,7 +179,7 @@ const Home: React.FC = () => {
         </section>
 
         {/* Comparison */}
-        <section className="bg-gradient-to-b from-[#f5f5f7] via-[#efe9ff] to-[#ffeede] px-5 py-20 sm:py-28">
+        <section className="bg-[#f5f5f7] px-5 py-20 sm:py-28">
           <motion.div {...reveal} className="mx-auto max-w-[900px] text-center">
             <h2 className={H2}>A better first step.</h2>
             <p className="mx-auto mt-4 max-w-[560px] text-[19px] leading-[1.4] text-[#6e6e73] sm:text-[21px]">Medicus helps you arrive informed. It does not replace your dermatologist.</p>

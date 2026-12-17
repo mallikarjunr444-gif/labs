@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, ChevronRight, Menu, X } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import AuthModal from './AuthModal';
-import { MEDICARE_URL, useMediCareReveal } from '../lib/medicare';
+import { MEDICARE_URL } from '../lib/medicare';
 
 const navItems = [
   { name: 'Analysis', href: '/analysis' },
@@ -29,7 +29,6 @@ const PremiumNavbar: React.FC = () => {
   const [showAuth, setShowAuth] = useState(false);
   const { isAuthenticated, logout } = useAuth();
   const { pathname } = useLocation();
-  const { isRevealed } = useMediCareReveal();
   const reduceMotion = useReducedMotion();
 
   useEffect(() => { setOpen(false); }, [pathname]);
@@ -61,8 +60,6 @@ const PremiumNavbar: React.FC = () => {
                 {item.name}
               </Link>
             ))}
-            <AnimatePresence>
-              {isRevealed && (
                 <motion.a
                   key="nav-medicare-desktop"
                   href={MEDICARE_URL}
@@ -79,11 +76,9 @@ const PremiumNavbar: React.FC = () => {
                   className={`group inline-flex items-center gap-1 rounded-full bg-[#0071e3]/10 px-3 py-1 text-[13px] font-medium text-[#0071e3] transition-colors hover:bg-[#0071e3]/15 hover:text-[#0077ed] ${focus}`}
                 >
                   <span>MediCare</span>
-                  <span className="rounded bg-[#0071e3] px-1 py-[1px] text-[9px] font-bold uppercase tracking-wider text-white">New</span>
+                  <span className="rounded bg-[#0071e3] px-1 py-[1px] text-[9px] font-bold uppercase tracking-wider text-white">Try now</span>
                   <ArrowUpRight size={12} className="opacity-70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </motion.a>
-              )}
-            </AnimatePresence>
           </nav>
 
           <div className="flex items-center gap-2">
@@ -129,8 +124,6 @@ const PremiumNavbar: React.FC = () => {
                 </Link>
               </li>
             ))}
-            <AnimatePresence>
-              {isRevealed && (
                 <motion.li
                   key="nav-medicare-mobile"
                   initial={reduceMotion ? { opacity: 0 } : { opacity: 0, x: -12 }}
@@ -152,8 +145,6 @@ const PremiumNavbar: React.FC = () => {
                     <ChevronRight size={20} className="text-[#0071e3]" />
                   </a>
                 </motion.li>
-              )}
-            </AnimatePresence>
           </ul>
           <div className="mt-8 flex flex-col gap-3">
             {isAuthenticated ? (

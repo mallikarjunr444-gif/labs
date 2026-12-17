@@ -1475,7 +1475,7 @@ const FindDermatologist: React.FC = () => {
           </div>
 
           {/* ── MEDICAL E-E-A-T BOARD CERTIFICATION STANDARDS ── */}
-          <div className="rounded-3xl bg-gradient-to-br from-[#eaf2fd] via-white to-[#fbfbfd] border-2 border-[#0071e3]/30 p-8 sm:p-12 mb-16 grid md:grid-cols-3 gap-8 items-start">
+          <div className="rounded-3xl bg-gradient-to-br from-[#f5f5f7] to-[#f5f5f7] border-2 border-[#0071e3]/30 p-8 sm:p-12 mb-16 grid md:grid-cols-3 gap-8 items-start">
             <div className="space-y-3">
               <div className="w-12 h-12 rounded-2xl bg-[#0071e3] text-white flex items-center justify-center shadow-md">
                 <Award size={24} />

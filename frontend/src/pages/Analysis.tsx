@@ -2384,7 +2384,7 @@ function ResultCard({
       </div>
 
       {/* ── HIGH-CONVERTING DOCTOR CONSULTATION & TELEHEALTH CALLOUT ── */}
-      <div className="bg-gradient-to-r from-[#0058b0] via-[#0071e3] to-[#2b8568] border border-[#0071e3]/30 p-6 sm:p-8 rounded-3xl shadow-xl text-white flex flex-col xl:flex-row justify-between items-start xl:items-center gap-6">
+      <div className="bg-gradient-to-r from-[#0071e3] to-[#0071e3] border border-[#0071e3]/30 p-6 sm:p-8 rounded-3xl shadow-xl text-white flex flex-col xl:flex-row justify-between items-start xl:items-center gap-6">
         <div className="space-y-2 max-w-xl">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-xs font-bold uppercase tracking-wider text-emerald-200">
             <Stethoscope size={13} /> Same-Day Virtual Consultations &amp; Rx
