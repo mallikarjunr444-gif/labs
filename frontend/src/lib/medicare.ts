@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 
-export const MEDICARE_URL = 'https://medicare-web.mallikarjunr444.workers.dev/';
+export const MEDICARE_URL = 'https://medicare-care.web.app/';
 export const MEDICARE_EVENT = 'medicus:medicare-revealed';
 
 export const getMediCareRevealed = (): boolean => {

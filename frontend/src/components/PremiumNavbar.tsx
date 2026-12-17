@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, ChevronRight, Menu, X } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import AuthModal from './AuthModal';
@@ -29,6 +30,7 @@ const PremiumNavbar: React.FC = () => {
   const { isAuthenticated, logout } = useAuth();
   const { pathname } = useLocation();
   const { isRevealed } = useMediCareReveal();
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => { setOpen(false); }, [pathname]);
   useEffect(() => {
@@ -59,18 +61,29 @@ const PremiumNavbar: React.FC = () => {
                 {item.name}
               </Link>
             ))}
-            {isRevealed && (
-              <a
-                href={MEDICARE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`group inline-flex items-center gap-1 rounded-full bg-[#0071e3]/10 px-3 py-1 text-[13px] font-medium text-[#0071e3] transition-colors hover:bg-[#0071e3]/15 hover:text-[#0077ed] ${focus}`}
-              >
-                <span>MediCare</span>
-                <span className="rounded bg-[#0071e3] px-1 py-0.2 text-[9px] font-bold text-white uppercase tracking-wider">New</span>
-                <ArrowUpRight size={12} className="opacity-70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </a>
-            )}
+            <AnimatePresence>
+              {isRevealed && (
+                <motion.a
+                  key="nav-medicare-desktop"
+                  href={MEDICARE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.88, y: -4 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.88, y: -4 }}
+                  transition={
+                    reduceMotion
+                      ? { duration: 0.12 }
+                      : { type: 'spring', stiffness: 360, damping: 24 }
+                  }
+                  className={`group inline-flex items-center gap-1 rounded-full bg-[#0071e3]/10 px-3 py-1 text-[13px] font-medium text-[#0071e3] transition-colors hover:bg-[#0071e3]/15 hover:text-[#0077ed] ${focus}`}
+                >
+                  <span>MediCare</span>
+                  <span className="rounded bg-[#0071e3] px-1 py-[1px] text-[9px] font-bold uppercase tracking-wider text-white">New</span>
+                  <ArrowUpRight size={12} className="opacity-70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </motion.a>
+              )}
+            </AnimatePresence>
           </nav>
 
           <div className="flex items-center gap-2">
@@ -116,22 +129,31 @@ const PremiumNavbar: React.FC = () => {
                 </Link>
               </li>
             ))}
-            {isRevealed && (
-              <li className="border-b border-[#d2d2d7]/70">
-                <a
-                  href={MEDICARE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex min-h-[56px] items-center justify-between text-[24px] font-semibold tracking-[-0.02em] text-[#0071e3]"
+            <AnimatePresence>
+              {isRevealed && (
+                <motion.li
+                  key="nav-medicare-mobile"
+                  initial={reduceMotion ? { opacity: 0 } : { opacity: 0, x: -12 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={reduceMotion ? { opacity: 0 } : { opacity: 0, x: -12 }}
+                  transition={{ duration: reduceMotion ? 0.12 : 0.25, ease: [0.22, 1, 0.36, 1] }}
+                  className="border-b border-[#d2d2d7]/70"
                 >
-                  <span className="flex items-center gap-2">
-                    MediCare
-                    <span className="rounded-full bg-[#0071e3] px-2 py-0.5 text-[11px] font-medium text-white">New Product</span>
-                  </span>
-                  <ChevronRight size={20} className="text-[#0071e3]" />
-                </a>
-              </li>
-            )}
+                  <a
+                    href={MEDICARE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex min-h-[56px] items-center justify-between text-[24px] font-semibold tracking-[-0.02em] text-[#0071e3]"
+                  >
+                    <span className="flex items-center gap-2">
+                      MediCare
+                      <span className="rounded-full bg-[#0071e3] px-2 py-0.5 text-[11px] font-medium text-white">New Product</span>
+                    </span>
+                    <ChevronRight size={20} className="text-[#0071e3]" />
+                  </a>
+                </motion.li>
+              )}
+            </AnimatePresence>
           </ul>
           <div className="mt-8 flex flex-col gap-3">
             {isAuthenticated ? (
